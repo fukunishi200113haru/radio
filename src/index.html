@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>paters club RADIO</title>
+<style>
+  :root {
+    --bg: #0f0f12;
+    --card: #1a1a20;
+    --text: #f4f4f5;
+    --muted: #9a9aa3;
+    --accent: #e8c26a;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Hiragino Sans", "Noto Sans JP", sans-serif;
+    line-height: 1.7;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 32px 16px 64px; }
+  header { text-align: center; margin-bottom: 24px; }
+  header .label { color: var(--accent); letter-spacing: .3em; font-size: 12px; }
+  header h1 { margin: 6px 0 0; font-size: 22px; font-weight: 600; }
+  header p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .player {
+    position: relative; width: 100%; aspect-ratio: 16 / 9;
+    background: #000; border-radius: 12px; overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,.5);
+  }
+  .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .card {
+    background: var(--card); border-radius: 12px; padding: 20px; margin-top: 20px;
+    font-size: 15px;
+  }
+  .card h2 { margin: 0 0 8px; font-size: 16px; color: var(--accent); }
+  .card p { margin: 0; white-space: pre-line; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 40px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="label">PATERS CLUB</div>
+    <h1 id="ep-title"></h1>
+    <p id="ep-date"></p>
+  </header>
+
+  <div class="player">
+    <iframe id="player"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      allowfullscreen
+      referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+
+  <div class="card">
+    <h2>今回の内容</h2>
+    <p id="ep-desc"></p>
+  </div>
+
+  <footer>このページは会員限定です。URL・パスワードの転載はご遠慮ください。</footer>
+</div>
+
+<script>
+  // ===== ここだけ書き換えればOK =====
+  const EPISODE = {
+    // YouTubeのURL「https://www.youtube.com/watch?v=XXXXXXXXXXX」の XXXXXXXXXXX 部分
+    videoId: "REPLACE_WITH_VIDEO_ID",
+    title:   "paters club RADIO 第1回",
+    date:    "2026.08",
+    desc:    "ここに今回の内容や、トークテーマなどを書く。\n改行もそのまま反映される。",
+  };
+  // ==================================
+
+  document.getElementById("ep-title").textContent = EPISODE.title;
+  document.getElementById("ep-date").textContent  = EPISODE.date;
+  document.getElementById("ep-desc").textContent  = EPISODE.desc;
+  document.getElementById("player").src =
+    "https://www.youtube-nocookie.com/embed/" + EPISODE.videoId + "?rel=0&modestbranding=1";
+</script>
+</body>
+</html>
